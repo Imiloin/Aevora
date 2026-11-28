@@ -1,6 +1,6 @@
 ---
-title: Code Block Examples
-description: Examples of code blocks with syntax highlighting.
+title: 'Code Block Examples'
+description: 'Examples of Expressive Code.'
 pubDate: '2024-09-23'
 heroImage: './expressive-code-examples.jpg'
 series: ['Examples']

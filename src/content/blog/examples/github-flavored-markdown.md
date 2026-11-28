@@ -1,6 +1,6 @@
 ---
-title: Github Flavored Markdown
-description: Create sophisticated formatting for your prose and code on GitHub with simple syntax.
+title: 'GitHub Flavored Markdown'
+description: 'Create sophisticated formatting for your prose and code on GitHub with simple syntax.'
 pubDate: '2024-09-23'
 heroImage: './github-flavored-markdown.jpg'
 series: ['Examples', 'Markdown']
