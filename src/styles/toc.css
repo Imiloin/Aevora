@@ -18,11 +18,14 @@
 /* Hide TOC by default */
 .toc {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
-.toc.visible {
+.toc.visible,
+.toc:focus-within {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 

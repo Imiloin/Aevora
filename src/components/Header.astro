@@ -10,7 +10,7 @@ import logoText from '@icons/logo-text.svg';
   id="header"
   class="fixed top-0 left-0 z-998 m-0 w-screen max-w-[calc(100vw-2em)] bg-(--bg-overlay) p-4 backdrop-blur-[10px] transition-transform duration-300 ease-in-out"
 >
-  <nav class="relative flex items-center justify-between">
+  <nav aria-label="Primary" class="relative flex items-center justify-between">
     <div class="title ml-[10%] max-lg:ml-4 max-md:ml-0 max-md:scale-[0.8]">
       <a
         data-expand
@@ -53,6 +53,21 @@ import logoText from '@icons/logo-text.svg';
 </header>
 
 <style>
+  header[data-scroll-state='hidden'],
+  header[data-scroll-state='anchor'],
+  header[data-scroll-state='anchor-initial'] {
+    transform: translateY(-100%);
+  }
+
+  header[data-scroll-state='anchor-initial'] {
+    transition: none;
+  }
+
+  header:focus-within {
+    transform: translateY(0);
+    transition: none;
+  }
+
   /* Icon hover animation — must remain in CSS */
   .icon-links a:hover {
     animation: scale-up-down 0.6s ease;

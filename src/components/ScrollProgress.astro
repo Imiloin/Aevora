@@ -18,11 +18,18 @@ import ChevronUp from '@components/icons/ChevronUp.astro';
  */
 ---
 
-<div
+<button
   id="progress-container"
-  class="fixed right-5 bottom-5 flex size-12.5 cursor-pointer items-center justify-center max-lg:hidden"
+  type="button"
+  aria-label="Back to top"
+  class="fixed right-5 bottom-5 flex size-12.5 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-inherit max-lg:hidden"
 >
-  <svg id="progress-circle" class="absolute size-full -rotate-90" viewBox="0 0 36 36">
+  <svg
+    id="progress-circle"
+    class="absolute size-full -rotate-90"
+    viewBox="0 0 36 36"
+    aria-hidden="true"
+  >
     <path
       class="circle-bg"
       d="M18 2.0845
@@ -38,8 +45,10 @@ import ChevronUp from '@components/icons/ChevronUp.astro';
             a 15.9155 15.9155 0 0 1 0 -31.831"
     ></path>
   </svg>
-  <ChevronUp />
-</div>
+  <span class="flex" aria-hidden="true">
+    <ChevronUp />
+  </span>
+</button>
 
 <style>
   /* SVG stroke styles — must remain in CSS (no Tailwind equivalent) */

@@ -95,7 +95,6 @@ const hasNextPage = totalPages > currentPage;
         ) : (
           <a
             href={pagination === 1 ? `/blog/` : `/blog/page/${pagination}/`}
-            aria-current="page"
             class="index index-other"
           >
             {pagination}

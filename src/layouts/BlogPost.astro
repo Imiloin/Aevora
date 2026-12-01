@@ -57,6 +57,13 @@ const hasToC = toc.length > 1;
 
 <BaseLayout title={title} description={description} image={heroImage.src} lang="zh">
   <Fragment slot="head">
+    <link
+      rel="preload"
+      href="/fonts/UncutSans-Semibold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <style>
       /* Hero image shadow effect — must remain in CSS */
       .hero-image img {
@@ -81,15 +88,17 @@ const hasToC = toc.length > 1;
     </style>
   </Fragment>
 
-  <div class="toc" id="toc">
-    {hasToC && (
-      <nav>
-        {toc.map((heading) => (
-          <TOC heading={heading} />
-        ))}
+  {hasToC && (
+    <div class="toc" id="toc">
+      <nav aria-label="Table of contents">
+        <ul class="m-0 list-none p-0">
+          {toc.map((heading) => (
+            <TOC heading={heading} />
+          ))}
+        </ul>
       </nav>
-    )}
-  </div>
+    </div>
+  )}
   <main data-pagefind-body>
     <article>
       <div class="hero-image relative" data-pagefind-ignore>
@@ -102,6 +111,7 @@ const hasToC = toc.length > 1;
               data-pagefind-meta="image[src]"
               src={heroImage}
               alt=""
+              priority
             />
           </>
         )}

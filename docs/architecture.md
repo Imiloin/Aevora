@@ -84,6 +84,7 @@ See [Custom Markdown Plugins](plugins.md) for the purpose and design of the loca
   - Scoped `<style>` blocks in Astro components need `@reference` to access Tailwind theme variables
 - Color system: Radix Colors and semantic CSS custom properties defined in `src/styles/color.css`
 - Fonts: Uncut Sans (body), Cascadia Mono (inline code at `0.875em`, weight `375`), Cascadia Code (code blocks at `0.8rem`), HarmonyOS Sans (CJK fallback). Inline code inherits the surrounding weight in headings, bold text, and table headers.
+- Font loading: `BaseHead.astro` preloads Uncut Sans Regular across the site. `BlogPost.astro` adds a Semibold preload for article titles through the head slot. Other font variants load when used through the existing `@font-face` declarations.
 - Blog content typography: `src/styles/prose.css` — scoped under `.prose` to prevent leaking into UI components (headings, links, paragraphs, images, tables, code, blockquotes, etc.).
 - Figure captions are numbered automatically; Expressive Code frame captions are excluded from the figure counter. See `src/content/blog/examples/markdown-extensions.md` for source and rendered examples of the article extensions.
 - All styles are plain CSS (no SCSS preprocessor)

@@ -4,7 +4,7 @@ if (toc) {
   const headings = Array.from(mainElement?.querySelectorAll('h2, h3') || []) as HTMLElement[];
 
   let ticking = false;
-  window.addEventListener('scroll', () => {
+  const scheduleUpdate = () => {
     if (!ticking) {
       window.requestAnimationFrame(() => {
         const scrollTop = window.scrollY;
@@ -51,5 +51,9 @@ if (toc) {
 
       ticking = true;
     }
-  });
+  };
+
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('pageshow', scheduleUpdate);
+  scheduleUpdate();
 }

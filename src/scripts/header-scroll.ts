@@ -1,28 +1,52 @@
-// Hide or show the header when scrolling the page
 const header = document.getElementById('header');
 
-let lastScrollTop = 0;
-let isTOCClick = false;
+if (header) {
+  let lastScrollTop = window.scrollY;
+  let anchorTimer: number | undefined;
 
-window.addEventListener('scroll', () => {
-  const scrollTop = window.scrollY || document.documentElement.scrollTop;
-  if (header && !isTOCClick) {
-    if (scrollTop > lastScrollTop) {
-      header.style.transform = 'translateY(-100%)';
-    } else {
-      header.style.transform = 'translateY(0)';
-    }
-  }
-  lastScrollTop = scrollTop;
-  isTOCClick = false;
-});
+  const settleAnchor = () => {
+    window.clearTimeout(anchorTimer);
+    // Fragment positioning can settle in several passes while the page loads.
+    if (document.readyState !== 'complete') return;
+    anchorTimer = window.setTimeout(() => {
+      header.dataset.scrollState = window.scrollY > 0 ? 'hidden' : 'visible';
+      lastScrollTop = window.scrollY;
+    }, 150);
+  };
 
-// Hide header when clicking in-page anchor links (e.g. TOC)
-document.querySelectorAll('a[href*="#"]').forEach((link) => {
-  if (header) {
-    link.addEventListener('click', () => {
-      isTOCClick = true;
-      header.style.transform = 'translateY(-100%)';
-    });
-  }
-});
+  const navigateToAnchor = (initial = false) => {
+    header.dataset.scrollState = initial ? 'anchor-initial' : 'anchor';
+    settleAnchor();
+  };
+
+  if (location.hash) navigateToAnchor(true);
+  window.addEventListener('pageshow', () => {
+    lastScrollTop = window.scrollY;
+    if (location.hash) navigateToAnchor(true);
+  });
+  window.addEventListener('hashchange', () => {
+    if (location.hash) navigateToAnchor();
+  });
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', () => navigateToAnchor());
+  });
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      const scrollTop = Math.max(0, window.scrollY);
+      if (header.dataset.scrollState?.startsWith('anchor')) {
+        settleAnchor();
+        return;
+      }
+
+      const delta = scrollTop - lastScrollTop;
+      // Ignore small corrections, but accumulate slow scrolling.
+      if (scrollTop > 0 && Math.abs(delta) < 8) return;
+      const state = scrollTop > 0 && delta > 0 ? 'hidden' : 'visible';
+      if (header.dataset.scrollState !== state) header.dataset.scrollState = state;
+      lastScrollTop = scrollTop;
+    },
+    { passive: true }
+  );
+}
