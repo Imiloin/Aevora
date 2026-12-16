@@ -8,7 +8,9 @@
   max-height: 70%;
   overflow-y: auto;
   background: var(--bg-overlay);
-  transition: opacity 0.3s;
+  transition:
+    opacity 0.3s,
+    visibility 0s 0.3s;
   /* Hide scrollbar for Firefox */
   scrollbar-width: 8px;
   /* Ensure scrollbar space is reserved */
@@ -27,6 +29,7 @@
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transition-delay: 0s;
 }
 
 /* Hide scrollbar by default */

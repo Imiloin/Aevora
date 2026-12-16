@@ -1,22 +1,21 @@
 const toc = document.getElementById('toc');
-if (toc) {
-  const mainElement = document.querySelector('main');
-  const headings = Array.from(mainElement?.querySelectorAll('h2, h3') || []) as HTMLElement[];
+const headings = Array.from(document.querySelectorAll<HTMLElement>('main :is(h2, h3)'));
+const sectionHeadings = headings.filter((heading) => heading.matches('h2:not(.sr-only)'));
+const firstHeading = sectionHeadings[0];
+const lastHeading = sectionHeadings.at(-1);
 
+if (toc && firstHeading && lastHeading) {
   let ticking = false;
   const scheduleUpdate = () => {
     if (!ticking) {
       window.requestAnimationFrame(() => {
         const scrollTop = window.scrollY;
-        const firstHeadingTop = headings[0].offsetTop;
-        const lastHeadingBottom =
-          headings[headings.length - 1].offsetTop + headings[headings.length - 1].offsetHeight;
-
-        if (scrollTop < firstHeadingTop || scrollTop > lastHeadingBottom) {
-          toc.classList.remove('visible');
-        } else {
-          toc.classList.add('visible');
-        }
+        const firstHeadingTop = firstHeading.offsetTop;
+        const lastHeadingBottom = lastHeading.offsetTop + lastHeading.offsetHeight;
+        toc.classList.toggle(
+          'visible',
+          scrollTop >= firstHeadingTop && scrollTop <= lastHeadingBottom
+        );
 
         // Calculate the heading currently in the viewport
         let currentActive: HTMLElement | null = null;
