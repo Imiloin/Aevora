@@ -28,12 +28,12 @@ Maintain a high-quality project architecture. Split modules when it improves cla
 ### Naming
 
 - Files: Astro components/layouts use PascalCase (`PostCard.astro`). Other custom files use kebab-case (`toc-display.ts`, `global.css`). Preserve conventional and framework-required filenames (`[...slug].astro`). Scripts use `.ts` only.
-- Code: camelCase for variables/functions, PascalCase for types/interfaces, kebab-case for CSS classes.
+- Code: camelCase for variables/functions, PascalCase for types/interfaces, kebab-case for CSS classes. Prefer honest local naming over saving diff lines.
 
-### Characters and Comments
+### Characters
 
 - Prefer ASCII characters in code unless non-ASCII characters are necessary.
-- Add comments where helpful, and write all code comments in English.
+- Write all code comments in English.
 
 ### Formatting
 
@@ -56,23 +56,26 @@ Before handing off changes:
 - Run `npm run build` and ensure it completes successfully.
 - For visual changes, use Playwright MCP to inspect the affected pages at desktop, tablet, and mobile viewport widths (e.g., 1440px, 768px, and 390px). Review screenshots for layout and unintended overflow, verify relevant interactions, and check for browser console errors.
 
-## Documentation
+## Comments & Documentation
 
-After modifying the code, check whether `README.md` and relevant documentation under `docs/` need to be updated. When adding new features or making significant changes, also create or update relevant documentation under `docs/`. ALWAYS let the documentation sync with the code.
+Self-documenting code over comments. Add code comments where they are genuinely helpful. Never restate the change, or keep commented-out code.
 
-Never narrate change history ("now", "previously", "no longer") and never address the reviewer ("this correctly handles..."). State how the code works, not how it came to be or why the change is right.
+Sync documentation with the code. After modifying the code, check whether `README.md` and relevant documentation under `docs/` need to be updated. When adding new features or making significant changes, also create or update relevant documentation under `docs/`.
+
+- Comments or documentation must state something the reader cannot recover from the code. If variable names or code logic already carry it, don't write it.
+- State how the code works, not how it came to be or why the change is right. Comments address whoever opens the file next, not whoever reviews the diff.
 
 ## Principles
 
 ### Think and Interact Before Coding
 
-Don't assume. Don't hide confusion. Please think from first principles. Before implementing,
+Don't assume. Don't hide confusion. Please think from first principles. Before implementing:
 
 - Attempt to understand the user's intent. If something is unclear, stop. Name what's confusing.
 - State your assumptions explicitly. If multiple interpretations exist, present them - don't pick silently.
 - Think through the requirements and the tradeoffs involved. If a simpler approach exists, say so. Push back when warranted.
 
-The user may not be a coding expert, you are more of an expert than the user in certain respects. Evaluate proposed solutions against the underlying requirements rather than accepting them automatically. Start from the original requirements and problems. If the motivation or objective is unclear, stop and ask the user. Feel free to ask any questions you have before you start coding.
+The user may not be a coding expert; you are more of an expert than the user in certain respects. Evaluate proposed solutions against the underlying requirements rather than accepting them automatically. Start from the original requirements and problems. If the motivation or objective is unclear, stop and ask the user. Feel free to ask any questions you have before you start coding.
 
 ### Keep Changes Focused and Smart
 
