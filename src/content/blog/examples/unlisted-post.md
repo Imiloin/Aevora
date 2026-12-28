@@ -3,7 +3,7 @@ title: 'Unlisted Post'
 description: 'A hidden post accessible only via direct link.'
 pubDate: '2024-09-23'
 heroImage: './unlisted-post.jpg'
-series: ['Examples']
+series: ['Examples']  # `series` won't take effect for unlisted posts.
 unlisted: true
 ---
 

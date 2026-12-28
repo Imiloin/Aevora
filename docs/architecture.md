@@ -15,7 +15,7 @@ Zod validates the following frontmatter fields.
 | `updatedDate` | `date` | No | Shows the last revision date beside the publication date. |
 | `bibliography` | `string` | No | Points to the BibTeX file used for citations and the reference list. Relative paths resolve from the article's Markdown file. |
 | `series` | `string[]` | No | Groups a listed post into one or more named series and links the article to each series archive. |
-| `unlisted` | `boolean` (default `false`) | No | Set to `true` to keep the post readable by direct link while excluding it from blog and series listings, RSS, the sitemap, and site search. The page also carries a robots `noindex` directive, as in the [Unlisted Post example](../src/content/blog/examples/unlisted-post.md). |
+| `unlisted` | `boolean` (default `false`) | No | Set to `true` to add `noindex` and exclude the post from blog and series listings, RSS, the sitemap, and site search. Sample: [Unlisted Post example](../src/content/blog/examples/unlisted-post.md). |
 
 ## Page Routing
 

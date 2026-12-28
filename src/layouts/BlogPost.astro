@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SeriesLinks from '@components/SeriesLinks.astro';
 import FormattedDate from '@components/FormattedDate.astro';
+import UnlistedIndicator from '@components/UnlistedIndicator.astro';
 import ScrollProgress from '@components/ScrollProgress.astro';
 import LicenseCard from '@components/LicenseCard.astro';
 
@@ -125,6 +126,7 @@ const hasToC = toc.length > 1;
       </div>
       <div class="mx-auto mt-8 w-(--width) max-w-[calc(100%-2em)] text-center leading-none">
         <div class="inline-flex items-center gap-2 text-(--text-secondary)">
+          {unlisted && <UnlistedIndicator />}
           <FormattedDate date={pubDate} />
           {updatedDate && (
             <>
