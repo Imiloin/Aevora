@@ -1,9 +1,10 @@
 import { getCollection } from 'astro:content';
 
-/**
- * Get all blog posts sorted by publication date (newest first).
- */
-export async function getSortedPosts() {
-  const posts = await getCollection('blog');
+export function getListedPosts() {
+  return getCollection('blog', ({ data }) => !data.unlisted);
+}
+
+export async function getSortedListedPosts() {
+  const posts = await getListedPosts();
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }

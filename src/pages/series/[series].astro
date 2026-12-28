@@ -2,14 +2,14 @@
 import FormattedDate from '@components/FormattedDate.astro';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { getSortedPosts } from '@utils/posts';
+import { getSortedListedPosts } from '@utils/posts';
 import { slugify } from '@utils/slug';
 import { Image } from 'astro:assets';
 
 import blogConfig from '@configs/blog.json';
 
 export async function getStaticPaths() {
-  const posts = await getSortedPosts();
+  const posts = await getSortedListedPosts();
   const seriesMap = new Map();
 
   // fetch all series and map them to slugs
@@ -32,7 +32,7 @@ const { series } = Astro.params as { series: string };
 const { name } = Astro.props as { name: string };
 
 // fetch all posts in the series (chronological order for series)
-const allPosts = await getSortedPosts();
+const allPosts = await getSortedListedPosts();
 const posts = allPosts
   .filter((post) => post.data.series?.some((s) => slugify(s) === series))
   .reverse(); // reverse to chronological order for series

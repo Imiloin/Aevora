@@ -26,17 +26,18 @@ series: ['Examples', 'Markdown']
 ---
 ```
 
-| Field | Required | Purpose |
-| --- | --- | --- |
-| `title` | Yes | Article title and page title. |
-| `description` | Yes | Short description used in page metadata. |
-| `pubDate` | Yes | Publication date, displayed in the article header and used to sort posts. |
-| `heroImage` | Yes | Path to an existing cover image. A 2:1 aspect ratio is recommended. |
-| `updatedDate` | No | Last update date, displayed in the article header when provided. |
-| `bibliography` | No | Path to the BibTeX file used for citations. |
-| `series` | No | An array of series names, each linking to its archive page. |
+| Field | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `title` | `string` | Yes | Article title and page title. |
+| `description` | `string` | Yes | Short description used in page metadata. |
+| `pubDate` | `date` | Yes | Publication date, displayed in the article header and used to sort posts. |
+| `heroImage` | `image()` | Yes | Path to an existing cover image. A 2:1 aspect ratio is recommended. |
+| `updatedDate` | `date` | No | Last update date, displayed in the article header when provided. |
+| `bibliography` | `string` | No | Path to the BibTeX file used for citations. |
+| `series` | `string[]` | No | An array of series names, each linking to its archive page. |
+| `unlisted` | `boolean` | No | Keep the post accessible by direct link without listing it publicly. |
 
-Use `YYYY-MM-DD` for dates. The `heroImage` and `bibliography` paths are relative to the Markdown file. Optional fields can be omitted.
+Use `YYYY-MM-DD` for dates. The `heroImage` and `bibliography` paths are relative to the Markdown file. Optional fields can be omitted. `unlisted` defaults to `false`.
 
 ## Links
 

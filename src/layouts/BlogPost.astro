@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SeriesLinks from '@components/SeriesLinks.astro';
 import FormattedDate from '@components/FormattedDate.astro';
+import UnlistedIndicator from '@components/UnlistedIndicator.astro';
 import ScrollProgress from '@components/ScrollProgress.astro';
 import LicenseCard from '@components/LicenseCard.astro';
 
@@ -19,7 +20,8 @@ type Props = CollectionEntry<'blog'>['data'] & {
   headings: MarkdownHeading[];
 };
 
-const { title, description, pubDate, updatedDate, heroImage, series, headings } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, series, headings, unlisted } =
+  Astro.props;
 const { width: heroWidth, height: heroHeight } = blogConfig.heroImage;
 const { minDepth: tocMinDepth, maxDepth: tocMaxDepth } = blogConfig.toc;
 
@@ -55,7 +57,13 @@ const toc: HeadingHierarchy[] = createHeadingHierarchy(headings ?? []);
 const hasToC = toc.length > 1;
 ---
 
-<BaseLayout title={title} description={description} image={heroImage.src} lang="zh">
+<BaseLayout
+  title={title}
+  description={description}
+  image={heroImage.src}
+  lang="zh"
+  noindex={unlisted}
+>
   <Fragment slot="head">
     <link
       rel="preload"
@@ -118,6 +126,7 @@ const hasToC = toc.length > 1;
       </div>
       <div class="mx-auto mt-8 w-(--width) max-w-[calc(100%-2em)] text-center leading-none">
         <div class="inline-flex items-center gap-2 text-(--text-secondary)">
+          {unlisted && <UnlistedIndicator />}
           <FormattedDate date={pubDate} />
           {updatedDate && (
             <>
@@ -129,15 +138,17 @@ const hasToC = toc.length > 1;
           )}
         </div>
         <h1 class="title-h1 mt-4 mb-4 text-[2.488em]">{title}</h1>
-        <div style="text-align: center;">
-          <SeriesLinks series={series} />
-        </div>
+        {!unlisted && (
+          <div style="text-align: center;">
+            <SeriesLinks series={series} />
+          </div>
+        )}
         <hr class="mt-3 mb-9" />
       </div>
       <div class="prose">
         <slot />
       </div>
-      <LicenseCard title={title} pageUrl={Astro.url.href} />
+      <LicenseCard title={title} pageUrl={Astro.url.href} unlisted={unlisted} />
     </article>
   </main>
 
