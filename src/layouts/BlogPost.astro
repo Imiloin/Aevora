@@ -148,7 +148,7 @@ const hasToC = toc.length > 1;
       <div class="prose">
         <slot />
       </div>
-      <LicenseCard title={title} pageUrl={Astro.url.href} />
+      <LicenseCard title={title} pageUrl={Astro.url.href} unlisted={unlisted} />
     </article>
   </main>
 

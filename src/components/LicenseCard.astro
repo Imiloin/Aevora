@@ -7,8 +7,9 @@ const licenseUrl = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
 interface Props {
   title: string;
   pageUrl?: string;
+  unlisted: boolean;
 }
-const { title, pageUrl } = Astro.props as Props;
+const { title, pageUrl, unlisted } = Astro.props;
 const currentPageUrl = pageUrl ?? Astro.url?.href ?? '';
 const hasPageUrl = Boolean(currentPageUrl);
 ---
@@ -43,22 +44,28 @@ const hasPageUrl = Boolean(currentPageUrl);
 
 <section
   class="relative mx-auto mt-8 box-border flex w-(--width) max-w-[calc(100%-2em)] flex-col gap-[0.4rem] overflow-hidden rounded-lg bg-(--bg-subtle) p-4 text-(--text-primary)"
-  aria-label="License information"
+  aria-label={unlisted ? 'Usage rights' : 'License information'}
 >
-  <!-- Light watermark CC-like background -->
   <svg class="license-card__bg size-50" viewBox="0 0 120 120" aria-hidden="true">
     <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="10"></circle>
-    <text
-      x="50%"
-      y="54%"
-      text-anchor="middle"
-      dominant-baseline="middle"
-      font-size="64"
-      font-weight="700"
-      style="user-select: none;"
-    >
-      CC
-    </text>
+    {unlisted ? (
+      <svg x="19" y="21" width="82" height="82" viewBox="0 0 20 20" fill="currentColor">
+        <!-- Heroicons book-open (MIT), copyright Tailwind Labs, Inc. -->
+        <path d="M10.75 16.82A7.462 7.462 0 0 1 15 15.5c.71 0 1.396.098 2.046.282A.75.75 0 0 0 18 15.06v-11a.75.75 0 0 0-.546-.721A9.006 9.006 0 0 0 15 3a8.963 8.963 0 0 0-4.25 1.065V16.82ZM9.25 4.065A8.963 8.963 0 0 0 5 3c-.85 0-1.673.118-2.454.339A.75.75 0 0 0 2 4.06v11a.75.75 0 0 0 .954.721A7.506 7.506 0 0 1 5 15.5c1.579 0 3.042.487 4.25 1.32V4.065Z" />
+      </svg>
+    ) : (
+      <text
+        x="50%"
+        y="54%"
+        text-anchor="middle"
+        dominant-baseline="middle"
+        font-size="64"
+        font-weight="700"
+        style="user-select: none;"
+      >
+        CC
+      </text>
+    )}
   </svg>
 
   <div class="px-2">
@@ -70,18 +77,42 @@ const hasPageUrl = Boolean(currentPageUrl);
         <span>{aboutConfig.basic.name}</span>
       </span>
       <span class="inline-flex items-center gap-[0.35rem]">
-        <span class="whitespace-nowrap text-(--text-secondary)">License</span>
-        <span>
-          <CCLicense />
-          <a class="ml-[0.35rem]" href={licenseUrl} target="_blank" rel="noopener noreferrer">
-            CC BY-NC-SA 4.0
-          </a>
+        <span class="whitespace-nowrap text-(--text-secondary)">
+          {unlisted ? 'Rights' : 'License'}
         </span>
+        {unlisted ? (
+          <>
+            <svg
+              aria-hidden="true"
+              class="shrink-0 text-(--text-secondary)"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 6.4C9.2 4.5 6.4 4 2.3 4.5v13.9c4.1-.5 6.9.1 9.7 1.9 2.8-1.8 5.6-2.4 9.7-1.9V4.5c-4.1-.5-6.9 0-9.7 1.9Zm0 0v13.9" />
+            </svg>
+            <span>Personal reading only</span>
+          </>
+        ) : (
+          <span>
+            <CCLicense />
+            <a class="ml-[0.35rem]" href={licenseUrl} target="_blank" rel="noopener noreferrer">
+              CC BY-NC-SA 4.0
+            </a>
+          </span>
+        )}
       </span>
     </p>
 
     <p class="my-[0.4rem] text-[0.9rem]">
-      {hasPageUrl ? (
+      {unlisted ? (
+        'Sharing or reposting without permission is prohibited.'
+      ) : hasPageUrl ? (
         <a href={currentPageUrl} target="_blank" rel="noopener noreferrer">
           {currentPageUrl}
         </a>
