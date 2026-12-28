@@ -17,8 +17,8 @@ npm run build
 
 This runs a multi-step process:
 
-1. `astro build` — generates static site into `dist/`
-2. `npx pagefind` — generates search index from `dist/`
+1. Removes the previous Pagefind bundle from `public/` so Astro only copies current assets into the build
+2. `astro build` generates the static site in `dist/`, then `npx pagefind` indexes it
 3. Copies `dist/pagefind/` and `dist/_astro/` into `public/` (so dev server can serve them)
 
 After changing only a `.bib` file, `npm run build` reads the updated bibliography because the content loader uses `deferRender: true`. In the dev server, save a change to the referring Markdown file or restart the server; bibliography files are not registered as live module dependencies. See the [citation plugin](plugins.md#citations).

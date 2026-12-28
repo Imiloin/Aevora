@@ -15,6 +15,7 @@ const blogCollection = defineCollection({
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       heroImage: image(),
+      unlisted: z.boolean().default(false),
       bibliography: z.string().optional(),
       series: z.array(z.string()).optional(),
     }),

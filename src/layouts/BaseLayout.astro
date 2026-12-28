@@ -8,16 +8,18 @@ interface Props {
   description: string;
   image?: string;
   lang?: string;
+  noindex?: boolean;
   footerWidth?: string;
 }
 
-const { title, description, image, lang = 'en', footerWidth } = Astro.props;
+const { title, description, image, lang = 'en', noindex, footerWidth } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-pagefind-ignore={noindex ? 'all' : undefined}>
   <head>
     <BaseHead title={title} description={description} image={image} />
+    {noindex && <meta name="robots" content="noindex" />}
     <slot name="head" />
   </head>
   <body>

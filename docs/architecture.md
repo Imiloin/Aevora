@@ -4,17 +4,18 @@
 
 Single Astro content collection (`blog`) defined in `src/content.config.ts`. Uses glob loader for `**/*.md` files with `deferRender: true`. Rendering during the page build avoids retaining bibliography output in the content store between builds.
 
-Frontmatter schema (Zod-validated):
+Zod validates the following frontmatter fields.
 
-| Field | Type | Required |
-| --- | --- | --- |
-| `title` | `string` | Yes |
-| `description` | `string` | Yes |
-| `pubDate` | `date` | Yes |
-| `heroImage` | `image()` | Yes |
-| `updatedDate` | `date` | No |
-| `bibliography` | `string` | No |
-| `series` | `string[]` | No |
+| Field | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `title` | `string` | Yes | Names the article in its heading, post cards, and RSS entry. |
+| `description` | `string` | Yes | Provides a short summary for post listings, page metadata, and RSS. |
+| `pubDate` | `date` | Yes | Sets the publication date. Blog listings show the newest posts first, and series archives show the oldest first. |
+| `heroImage` | `image()` | Yes | Supplies the cover image for the article, post cards, and social sharing previews. |
+| `updatedDate` | `date` | No | Shows the last revision date beside the publication date. |
+| `bibliography` | `string` | No | Points to the BibTeX file used for citations and the reference list. Relative paths resolve from the article's Markdown file. |
+| `series` | `string[]` | No | Groups a listed post into one or more named series and links the article to each series archive. |
+| `unlisted` | `boolean` (default `false`) | No | Set to `true` to keep the post readable by direct link while excluding it from blog and series listings, RSS, the sitemap, and site search. The page also carries a robots `noindex` directive, as in the [Unlisted Post example](../src/content/blog/examples/unlisted-post.md). |
 
 ## Page Routing
 

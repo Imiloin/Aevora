@@ -2,10 +2,10 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import PaginatedPosts from '@components/PaginatedPosts.astro';
 import blogConfig from '@configs/blog.json';
-import { getSortedPosts } from '@utils/posts';
+import { getSortedListedPosts } from '@utils/posts';
 import { getPaginationInfo } from '@utils/pagination';
 
-const posts = await getSortedPosts();
+const posts = await getSortedListedPosts();
 const { totalPages } = getPaginationInfo(posts.length);
 
 const title = blogConfig.general.title;

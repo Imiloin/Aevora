@@ -1,6 +1,5 @@
 import { defineConfig } from 'astro/config';
 
-import sitemap from '@astrojs/sitemap';
 import astroExpressiveCode from 'astro-expressive-code';
 import { satteri } from '@astrojs/markdown-satteri';
 import satteriCallouts from 'satteri-callouts';
@@ -10,13 +9,14 @@ import viteConfig from './vite.config.js';
 
 import { bareTextDirectives } from '@plugins/bare-text-directives';
 import { citations } from '@plugins/citations';
+import { indexableSitemap } from '@plugins/indexable-sitemap';
 import { mathjax } from '@plugins/mathjax';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://imiloin.netlify.app/',
   trailingSlash: 'always',
-  integrations: [astroExpressiveCode(), sitemap()],
+  integrations: [astroExpressiveCode(), indexableSitemap()],
   markdown: {
     processor: satteri({
       features: { math: true, directive: true },

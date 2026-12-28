@@ -2,7 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import PaginatedPosts from '@components/PaginatedPosts.astro';
 import blogConfig from '@configs/blog.json';
-import { getSortedPosts } from '@utils/posts';
+import { getSortedListedPosts } from '@utils/posts';
 import { getPaginationInfo } from '@utils/pagination';
 
 const title = blogConfig.general.title;
@@ -12,11 +12,11 @@ const width = blogConfig.general.width;
 const { page } = Astro.params;
 const currentPage = parseInt(page ?? '1', 10);
 
-const posts = await getSortedPosts();
+const posts = await getSortedListedPosts();
 const { totalPages } = getPaginationInfo(posts.length);
 
 export async function getStaticPaths() {
-  const posts = await getSortedPosts();
+  const posts = await getSortedListedPosts();
   const { totalPages } = getPaginationInfo(posts.length);
 
   return Array.from({ length: totalPages }, (_, i) => ({
